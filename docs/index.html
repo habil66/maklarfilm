@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Objektfilm för mäklare — Färdig film inom 24 timmar</title>
+  <style>
+    :root {
+      --bg: #0c1018;
+      --surface: #141a26;
+      --border: #252f42;
+      --text: #eef2fa;
+      --muted: #98a6c0;
+      --accent: #e8c07d;
+      --accent-dark: #18213a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
+    .hero {
+      text-align: center;
+      padding: 48px 16px 36px;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      display: inline-block;
+      background: rgba(232, 192, 125, 0.14);
+      color: var(--accent);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1.18; margin: 0 0 16px; }
+    .lead { max-width: 680px; margin: 0 auto 28px; color: var(--muted); font-size: 1.08rem; }
+    .cta-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--accent-dark);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 13px 26px;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .cta-btn:hover { filter: brightness(1.06); }
+    section { padding: 44px 0; border-bottom: 1px solid var(--border); }
+    section:last-of-type { border-bottom: none; }
+    h2 { font-size: 1.5rem; margin: 0 0 8px; }
+    .section-sub { color: var(--muted); margin: 0 0 24px; }
+    .steps, .pricing, .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .step-num { color: var(--accent); font-weight: 700; font-size: 0.85rem; margin-bottom: 6px; }
+    .price-card.featured { border-color: var(--accent); }
+    .price { font-size: 1.75rem; font-weight: 800; margin: 8px 0 4px; color: var(--accent); }
+    .per-film { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+    ul { padding-left: 18px; margin: 0; color: var(--muted); font-size: 0.92rem; }
+    li { margin-bottom: 6px; }
+    .addon {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 720px) { .form-grid { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 5px; }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0b0f17;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .full { grid-column: 1 / -1; }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .check-row input { width: auto; margin-top: 4px; }
+    button[type="submit"] {
+      background: var(--accent);
+      color: var(--accent-dark);
+      border: none;
+      border-radius: 8px;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .demo-box {
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #18213a, #0f172a);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .alert-ok {
+      display: none;
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      background: #052e16;
+      border: 1px solid #166534;
+      color: #bbf7d0;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="eyebrow">För fastighetsmäklare · Ingen app att lära sig</div>
+      <h1>Mejla länken till ditt nya objekt.<br>Få en färdig film inom 24 timmar.</h1>
+      <p class="lead">
+        Med din egen logga, svensk berättarröst, textning och riktiga bostadsfoton i 16:9 eller 9:16.
+        Du godkänner både manus och film direkt i mejlkorgen — inget publiceras utan ditt ja.
+      </p>
+      <a href="#registrera" class="cta-btn">Prova första filmen gratis</a>
+    </div>
+
+    <section>
+      <h2>Så fungerar det</h2>
+      <p class="section-sub">Ingen inloggning, inga krångliga redigeringsprogram. Allt sker via vanlig e-post.</p>
+      <div class="steps">
+        <div class="card">
+          <div class="step-num">STEG 1</div>
+          <strong>Registrera dig en gång</strong>
+          <p class="section-sub" style="margin-top:6px;margin-bottom:0;">Ange byråns uppgifter, önskat format (16:9 eller 9:16) och hur du vill få filmen levererad.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">STEG 2</div>
+          <strong>Mejla din objektlänk</strong>
+          <p class="section-sub" style="margin-top:6px;margin-bottom:0;">Skicka länken till objektet på din egen hemsida. Vi skriver manus från källfakta och ger 2–3 filmtips.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">STEG 3</div>
+          <strong>Godkänn manus &amp; film</strong>
+          <p class="section-sub" style="margin-top:6px;margin-bottom:0;">Svara "Godkänn" eller skriv ändringar (2 rundor ingår). Få nedladdningslänk på Google Drive — eller automatisk publicering.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Exempelfilmer</h2>
+      <p class="section-sub">Riktiga bostadsfoton med mjuk kamerarörelse, tydliga fakta, karta och mäklarens slutkort.</p>
+      <div class="demo-grid">
+        <div class="demo-box">Exempelfilm 1 (16:9)<br>Villa · Norrahammar</div>
+        <div class="demo-box">Exempelfilm 2 (9:16)<br>Lägenhet · Jönköping</div>
+        <div class="demo-box">Exempelfilm 3 (16:9)<br>Radhus · Huskvarna</div>
+      </div>
+    </section>
+
+    <section id="priser">
+      <h2>Enkla priser — ingen bindningstid</h2>
+      <p class="section-sub">Alla priser exkl. moms. Svensk AI-röst, textning, logga och 2 ändringsrundor ingår alltid. Villkor finns i avtalet.</p>
+      <div class="pricing">
+        <div class="card price-card">
+          <strong>Prova gratis</strong>
+          <div class="price">0 kr</div>
+          <div class="per-film">1 provfilm per byrå</div>
+          <ul>
+            <li>Eget objekt + din logga</li>
+            <li>Leverans via Google Drive</li>
+            <li>Inga förpliktelser</li>
+          </ul>
+        </div>
+        <div class="card price-card">
+          <strong>Per film</strong>
+          <div class="price">495 kr</div>
+          <div class="per-film">per film</div>
+          <ul>
+            <li>16:9 eller 9:16</li>
+            <li>Leverans inom 24 h (vardagar)</li>
+            <li>2 ändringsrundor ingår</li>
+          </ul>
+        </div>
+        <div class="card price-card featured">
+          <strong>Månadspaket 10</strong>
+          <div class="price">2 995 kr</div>
+          <div class="per-film">ca 300 kr / film · per månad</div>
+          <ul>
+            <li>10 filmer / månad</li>
+            <li>Outnyttjade filmer flyttas 1 mån</li>
+            <li>Ingen bindningstid</li>
+          </ul>
+        </div>
+        <div class="card price-card">
+          <strong>Månadspaket 25</strong>
+          <div class="price">5 995 kr</div>
+          <div class="per-film">ca 240 kr / film · per månad</div>
+          <ul>
+            <li>25 filmer / månad</li>
+            <li>För kontor med flera mäklare</li>
+            <li>Ingen bindningstid</li>
+          </ul>
+        </div>
+      </div>
+      <div class="addon">
+        <div>
+          <strong>Tillägg: Automatisk publicering</strong>
+          <div class="section-sub" style="margin:0;">Publicera godkända filmer på Instagram, Facebook, YouTube och TikTok utan att lämna ut lösenord.</div>
+        </div>
+        <div class="price" style="font-size:1.3rem;margin:0;">+495 kr / mån</div>
+      </div>
+    </section>
+
+    <section id="registrera">
+      <h2>Registrera din byrå eller beställ gratis provfilm</h2>
+      <p class="section-sub">Fyll i uppgifterna nedan så återkommer vi snabbt med aktivering och avtal. För gratis provfilm krävs jobbadress på byråns egen domän.</p>
+
+      <div id="tack-ruta" class="alert-ok">
+        Tack! Din registrering är mottagen. Vi läser in den automatiskt och återkommer strax via e-post.
+      </div>
+
+      <div class="card">
+        <!-- Byt ut film@habilkantur.se nedan om du väljer en annan beställningsmejl -->
+        <form method="POST" action="https://formsubmit.co/film@habilkantur.se" class="form-grid">
+          <input type="hidden" name="_subject" value="[NY REGISTRERING] Mäklar-appen">
+          <input type="hidden" name="_template" value="basic">
+          <input type="hidden" name="_next" value="https://film.habilkantur.se/?tack=1#registrera">
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+          <div>
+            <label for="name">Ditt namn *</label>
+            <input id="name" name="name" required placeholder="Anna Andersson">
+          </div>
+          <div>
+            <label for="agency_name">Mäklarbyrå *</label>
+            <input id="agency_name" name="agency_name" required placeholder="Jönköpings Mäkleri AB">
+          </div>
+          <div>
+            <label for="org_number">Organisationsnummer *</label>
+            <input id="org_number" name="org_number" required placeholder="556123-4567">
+          </div>
+          <div>
+            <label for="email">Jobbmejl *</label>
+            <input id="email" name="email" type="email" required placeholder="anna@dinbyra.se">
+          </div>
+          <div>
+            <label for="website">Byråns webbplats *</label>
+            <input id="website" name="website" required placeholder="https://dinbyra.se">
+          </div>
+          <div>
+            <label for="phone">Telefon</label>
+            <input id="phone" name="phone" placeholder="070-123 45 67">
+          </div>
+          <div>
+            <label for="default_format">Standardformat för film</label>
+            <select id="default_format" name="default_format">
+              <option value="16:9" selected>16:9 (liggande — standard)</option>
+              <option value="9:16">9:16 (stående för mobil/Reels)</option>
+              <option value="both">Båda formaten (2 klipp per objekt)</option>
+            </select>
+          </div>
+          <div>
+            <label for="delivery_method">Önskat leveranssätt</label>
+            <select id="delivery_method" name="delivery_method">
+              <option value="drive" selected>Nedladdningslänk (Google Drive)</option>
+              <option value="upload_post">Publicering på sociala medier</option>
+              <option value="both">Både nedladdningslänk och publicering</option>
+            </select>
+          </div>
+          <div class="full check-row">
+            <input type="checkbox" id="request_trial" name="request_trial" value="yes" checked>
+            <label for="request_trial" style="margin:0;color:var(--text);">
+              Jag vill börja med <strong>1 gratis provfilm</strong> (1 provfilm per byrå, jobbmejl måste matcha byråns domän).
+            </label>
+          </div>
+          <div class="full check-row">
+            <input type="checkbox" id="rights_confirm" name="rights_confirm" value="yes" required>
+            <label for="rights_confirm" style="margin:0;">
+              Jag bekräftar att byrån har rätt att använda objektets bilder i videoformat samt att jag granskar och ansvarar för godkänt manus och godkänd film. *
+            </label>
+          </div>
+          <div class="full">
+            <button type="submit">Skicka registrering</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      Objektfilm för mäklare · Enkel fakturering (30 dagar) · Ingen bindningstid · Villkor ingår i avtalet.
+    </footer>
+  </div>
+
+  <script>
+    if (new URLSearchParams(window.location.search).get("tack") === "1") {
+      document.getElementById("tack-ruta").style.display = "block";
+    }
+  </script>
+</body>
+</html>
